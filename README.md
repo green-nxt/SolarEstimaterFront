@@ -1,1 +1,3 @@
 # SolarEstimaterFront
+
+Project Init
