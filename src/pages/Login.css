@@ -1,0 +1,247 @@
+/* Full page center */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #009245, #00c853);
+  font-family: "Poppins", sans-serif;
+  padding: 20px; /* ✅ to prevent overflow on small screens */
+  box-sizing: border-box;
+}
+
+/* White card */
+.login-box {
+  background: #fff;
+  padding: 40px 30px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 380px; /* ✅ makes it responsive */
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  animation: fadeIn 0.6s ease-in-out; /* ✅ subtle entry animation */
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Title + subtitle */
+.login-title {
+  font-size: 26px;
+  font-weight: bold;
+  color: #222;
+  margin-bottom: 6px;
+}
+
+.login-subtitle {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 25px;
+}
+
+/* Input fields */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.input-group label {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+.input-group input {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  outline: none;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input-group input:focus {
+  border-color: #009245;
+  box-shadow: 0 0 5px rgba(0, 146, 69, 0.3);
+}
+
+/* Button */
+.login-btn {
+  background: #009245;
+  color: white;
+  border: none;
+  padding: 12px;
+  width: 100%;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.login-btn:hover {
+  background: #007a36;
+  transform: translateY(-2px); /* ✅ button lift on hover */
+}
+
+.login-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+/* Sign up text */
+.signup-text {
+  margin-top: 18px;
+  font-size: 14px;
+  color: #555;
+}
+
+.signup-text a {
+  color: #009245;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.signup-text a:hover {
+  text-decoration: underline;
+}
+
+/* Captcha */
+.captcha-box {
+  margin: 15px 0;
+  display: flex;
+  justify-content: center;
+}
+
+/* ✅ Mobile responsive */
+@media (max-width: 480px) {
+  .login-box {
+    padding: 30px 20px;
+  }
+
+  .login-title {
+    font-size: 22px;
+  }
+
+  .login-btn {
+    font-size: 15px;
+    padding: 10px;
+  }
+}
+/* Investor Section */
+.investor {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 80px 8%;
+  background: #fff;
+}
+
+/* Left Side */
+.investor-left {
+  flex: 1;
+  background: #002b5b; /* dark blue */
+  color: white;
+  padding: 40px;
+  border-radius: 16px;
+}
+.investor-left h2 {
+  margin-bottom: 25px;
+  font-size: 26px;
+}
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.accordion-item {
+  background: #009245;
+  color: white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.accordion-title {
+  padding: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.accordion-item.active .accordion-title {
+  background: black;
+}
+.accordion-content {
+  padding: 14px;
+  background: #f9f9f9;
+  color: black;
+}
+.talk-btn {
+  margin-top: 20px;
+  background: #00c853;
+  color: white;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* Right Side */
+.investor-right {
+  flex: 1;
+  background: #fff;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+.investor-right h2 {
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+.form-group {
+  margin-bottom: 20px;
+}
+.form-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+.time-buttons {
+  display: flex;
+  gap: 10px;
+}
+.time-buttons button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background: #002b5b;
+  color: white;
+  cursor: pointer;
+}
+.time-buttons button.active {
+  background: #00c853;
+}
+.note {
+  margin-top: 20px;
+  color: #002b5b;
+  font-weight: bold;
+  background: #e6f2ff;
+  padding: 12px;
+  border-radius: 8px;
+}
