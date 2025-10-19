@@ -1,3 +1,4 @@
+// src/pages/Login.js
 import React, { useState } from "react";
 import axios from "axios";
 import ReCAPTCHA from "react-google-recaptcha";
@@ -6,7 +7,7 @@ import "./Login.css";
 
 const Login = () => {
   const [captchaVerified, setCaptchaVerified] = useState(false);
-  const [email, setEmail] = useState("");
+  const [username, setUsername] = useState(""); 
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
@@ -16,29 +17,49 @@ const Login = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!captchaVerified) return alert("⚠️ Please verify the captcha!");
+    if (!captchaVerified) {
+      alert("⚠️ Please verify the captcha!");
+      return;
+    }
 
     try {
       setLoading(true);
 
-      // ✅ Replace with your real API endpoint
-      const response = await axios.post("https://yourapi.com/login", {
-        email,
-        password,
-      });
+      const url = "http://localhost:8080/auth/login";
+      const res = await axios.post(
+        url,
+        { username, password },
+        { headers: { "Content-Type": "application/json",
+           "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Methods": "GET,PUT,POST,DELETE,PATCH,OPTIONS"
+        }, timeout: 15000 }
+      );
 
-      // ✅ Assuming API returns a token and user data
-      const { token, user } = response.data;
+      const { token, user } = res.data;
+      if (!token) {
+        console.warn("Login response had no token:", res.data);
+        alert("Login succeeded but no token received. Check API response.");
+      } else {
+        
+        localStorage.setItem("authToken", token);
+        localStorage.setItem("user", JSON.stringify(user ?? {}));
+        navigate("/dashboard");
+      }
+    } catch (err) {
 
-      // ✅ Store token for authentication
-      localStorage.setItem("authToken", token);
-      localStorage.setItem("user", JSON.stringify(user));
+      if (err.response) {
 
-      // ✅ Navigate to dashboard
-      navigate("/dashboard");
-    } catch (error) {
-      console.error("Login failed:", error);
-      alert(error.response?.data?.message || "Login failed! Please try again.");
+        console.error("Server response:", err.response);
+        alert(err.response.data?.message || `Login failed: ${err.response.status}`);
+      } else if (err.request) {
+
+        console.error("No response received:", err.request);
+        alert("No response from server. Is backend running at http://localhost:8080 ?");
+      } else {
+
+        console.error("Login error:", err.message);
+        alert("Login error: " + err.message);
+      }
     } finally {
       setLoading(false);
     }
@@ -52,12 +73,12 @@ const Login = () => {
 
         <form onSubmit={handleSubmit}>
           <div className="input-group">
-            <label>Email</label>
+            <label>Username</label>
             <input
-              type="email"
-              placeholder="Enter your email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              type="text"
+              placeholder="Enter your username"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
               required
             />
           </div>
