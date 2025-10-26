@@ -1,4 +1,6 @@
-import React, { useState } from "react";
+// src/pages/Dashboard.js
+import React, { useState, useEffect } from "react";
+import axios from "axios";
 import {
   AreaChart,
   Area,
@@ -19,8 +21,52 @@ import {
 
 const Dashboard = () => {
   const [activeTab, setActiveTab] = useState("overview");
+  const [monthlyData, setMonthlyData] = useState([]);
+  const [loading, setLoading] = useState(false);
 
-  // ✅ Data for charts
+  // ✅ Fetch real monthly data
+  useEffect(() => {
+    const fetchMonthlyData = async () => {
+      try {
+        setLoading(true);
+        const token = localStorage.getItem("authToken");
+        const response = await axios.get(
+          "http://localhost:8080/generation/monthly",
+          {
+            headers: {
+              "Content-Type": "application/json",
+              "Access-Control-Allow-Origin": "*",
+              "Access-Control-Allow-Methods":
+                "GET,PUT,POST,DELETE,PATCH,OPTIONS",
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json",
+            },
+            timeout: 15000,
+          }
+        );
+
+        console.log("📊 Monthly API Response:", response.data);
+
+        // Adjust mapping if your backend sends a different format
+        setMonthlyData(
+          response.data.map((item) => ({
+            month: item.month || item.label || "N/A",
+            production: item.production || item.totalEnergy || 0,
+            savings: item.savings || item.totalSavings || 0,
+          }))
+        );
+      } catch (error) {
+        console.error("Error fetching monthly data:", error);
+        alert("⚠️ Failed to fetch monthly generation data.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchMonthlyData();
+  }, []);
+
+  // ✅ Static daily data (mock)
   const dailyData = [
     { time: "06:00", value: 0 },
     { time: "08:00", value: 3 },
@@ -32,15 +78,6 @@ const Dashboard = () => {
     { time: "20:00", value: 0.5 },
   ];
 
-  const monthlyData = [
-    { month: "Jan", production: 450, savings: 180 },
-    { month: "Feb", production: 520, savings: 208 },
-    { month: "Mar", production: 680, savings: 260 },
-    { month: "Apr", production: 750, savings: 290 },
-    { month: "May", production: 820, savings: 320 },
-    { month: "Jun", production: 900, savings: 350 },
-  ];
-
   return (
     <div className="p-6 bg-gray-50 min-h-screen">
       {/* Header */}
@@ -50,7 +87,7 @@ const Dashboard = () => {
           Monitor your solar energy production and manage your electricity bills
         </p>
 
-        {/* ✅ Tabs */}
+        {/* Tabs */}
         <div className="flex mt-4 space-x-6 border-b">
           <button
             className={`pb-2 ${
@@ -75,52 +112,54 @@ const Dashboard = () => {
         </div>
       </div>
 
-      {/* ✅ Tab Content */}
+      {/* ========== ENERGY OVERVIEW TAB ========== */}
       {activeTab === "overview" && (
         <>
           {/* Top Info Cards */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
-            <div className="p-5 bg-white rounded-xl shadow-md">
-              <div className="flex items-center space-x-3">
-                <FaBolt className="text-yellow-500" />
-                <h3 className="font-semibold">Current Production</h3>
+            {[
+              {
+                icon: <FaBolt className="text-yellow-500" />,
+                title: "Current Production",
+                value: "7.2 kWh",
+                note: "72% of 10 kWh daily goal",
+              },
+              {
+                icon: <FaThermometerHalf className="text-red-500" />,
+                title: "Temperature",
+                value: "24°C",
+                note: "Optimal range: 20-25°C",
+              },
+              {
+                icon: <FaMapMarkerAlt className="text-blue-500" />,
+                title: "Location",
+                value: "Surat, India",
+                note: "☀️ Peak sun hours: 6.2h",
+              },
+              {
+                icon: <FaDollarSign className="text-green-500" />,
+                title: "Today's Savings",
+                value: "₹320",
+                note: "+15% from yesterday",
+              },
+            ].map((card, i) => (
+              <div
+                key={i}
+                className="p-5 bg-white rounded-xl shadow-md backdrop-blur-md transition-transform hover:scale-105 hover:shadow-xl"
+              >
+                <div className="flex items-center space-x-3">
+                  {card.icon}
+                  <h3 className="font-semibold">{card.title}</h3>
+                </div>
+                <p className="text-xl font-bold mt-2">{card.value}</p>
+                <p className="text-sm text-gray-500">{card.note}</p>
               </div>
-              <p className="text-xl font-bold mt-2">7.2 kWh</p>
-              <p className="text-sm text-gray-500">72% of 10 kWh daily goal</p>
-            </div>
-
-            <div className="p-5 bg-white rounded-xl shadow-md">
-              <div className="flex items-center space-x-3">
-                <FaThermometerHalf className="text-red-500" />
-                <h3 className="font-semibold">Temperature</h3>
-              </div>
-              <p className="text-xl font-bold mt-2">24°C</p>
-              <p className="text-sm text-green-600">Optimal range: 20-25°C</p>
-            </div>
-
-            <div className="p-5 bg-white rounded-xl shadow-md">
-              <div className="flex items-center space-x-3">
-                <FaMapMarkerAlt className="text-blue-500" />
-                <h3 className="font-semibold">Location</h3>
-              </div>
-              <p className="text-lg font-bold mt-2">San Francisco, CA</p>
-              <p className="text-sm text-gray-500">Panel efficiency: 94%</p>
-              <p className="text-sm text-gray-500">☀️ Peak sun hours: 6.2h</p>
-            </div>
-
-            <div className="p-5 bg-white rounded-xl shadow-md">
-              <div className="flex items-center space-x-3">
-                <FaDollarSign className="text-green-500" />
-                <h3 className="font-semibold">Today's Savings</h3>
-              </div>
-              <p className="text-xl font-bold mt-2">$12.5</p>
-              <p className="text-sm text-gray-500">+15% from yesterday</p>
-              <p className="text-sm text-gray-500">$375 projected monthly</p>
-            </div>
+            ))}
           </div>
 
           {/* Charts */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            {/* Daily Chart */}
             <div className="p-5 bg-white rounded-xl shadow-md">
               <h3 className="font-semibold mb-2">Today's Production</h3>
               <p className="text-sm text-gray-500 mb-4">
@@ -142,31 +181,38 @@ const Dashboard = () => {
               </ResponsiveContainer>
             </div>
 
+            {/* Monthly Chart (Real API Data) */}
             <div className="p-5 bg-white rounded-xl shadow-md">
               <h3 className="font-semibold mb-2">Monthly Overview</h3>
               <p className="text-sm text-gray-500 mb-4">
-                Production and savings trends over the last 6 months
+                Production and savings trends (Real Data)
               </p>
-              <ResponsiveContainer width="100%" height={250}>
-                <LineChart data={monthlyData}>
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="month" />
-                  <YAxis />
-                  <Tooltip />
-                  <Line
-                    type="monotone"
-                    dataKey="production"
-                    stroke="#16a34a"
-                    strokeWidth={2}
-                  />
-                  <Line
-                    type="monotone"
-                    dataKey="savings"
-                    stroke="#2563eb"
-                    strokeWidth={2}
-                  />
-                </LineChart>
-              </ResponsiveContainer>
+              {loading ? (
+                <p className="text-gray-500 text-center py-6">
+                  Loading data...
+                </p>
+              ) : (
+                <ResponsiveContainer width="100%" height={250}>
+                  <LineChart data={monthlyData}>
+                    <CartesianGrid strokeDasharray="3 3" />
+                    <XAxis dataKey="month" />
+                    <YAxis />
+                    <Tooltip />
+                    <Line
+                      type="monotone"
+                      dataKey="production"
+                      stroke="#16a34a"
+                      strokeWidth={2}
+                    />
+                    <Line
+                      type="monotone"
+                      dataKey="savings"
+                      stroke="#2563eb"
+                      strokeWidth={2}
+                    />
+                  </LineChart>
+                </ResponsiveContainer>
+              )}
             </div>
           </div>
 
@@ -217,7 +263,7 @@ const Dashboard = () => {
         </>
       )}
 
-      {/* ✅ Billing Tab */}
+      {/* ========== BILLING TAB ========== */}
       {activeTab === "billing" && (
         <div className="space-y-6">
           {/* Top Billing Summary */}
@@ -260,7 +306,7 @@ const Dashboard = () => {
           </div>
 
           {/* Past Invoices */}
-          <div className="p-5 bg-white rounded-xl shadow-md">
+          <div className="p-5 bg-white rounded-xl shadow-md overflow-x-auto">
             <h3 className="font-semibold mb-2">Past Invoices</h3>
             <table className="w-full text-sm">
               <thead>
@@ -314,7 +360,7 @@ const Dashboard = () => {
               <h3 className="font-semibold mb-2">Payment Information</h3>
               <p>Auto-Pay: Enabled</p>
               <p>Payment Method: **** 4532</p>
-              <p>Next Bill Date: Feb 15, 2025</p>
+              <p>Next Bill Date: Feb 15 2025</p>
             </div>
           </div>
         </div>

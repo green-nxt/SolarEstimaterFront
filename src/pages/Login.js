@@ -34,15 +34,16 @@ const Login = () => {
     "Access-Control-Allow-Methods": "GET,PUT,POST,DELETE,PATCH,OPTIONS"
         }, timeout: 15000 }
       );
-
-      const { token, user } = res.data;
+console.log("Login response:", res);
+      const token = res.data;
+      console.log("Received token:", token);
       if (!token) {
         console.warn("Login response had no token:", res.data);
         alert("Login succeeded but no token received. Check API response.");
       } else {
-        
+        console.log("Storing token and navigating to dashboard");
         localStorage.setItem("authToken", token);
-        localStorage.setItem("user", JSON.stringify(user ?? {}));
+        //localStorage.setItem("user", JSON.stringify(user ?? {}));
         navigate("/dashboard");
       }
     } catch (err) {
