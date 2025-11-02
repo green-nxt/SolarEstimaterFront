@@ -3,22 +3,14 @@ import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 
 function App() {
-  // ✅ Example auth check (replace with real login logic later)
-  const isLoggedIn = localStorage.getItem("auth"); 
+  const isLoggedIn = localStorage.getItem("authToken");
 
   return (
     <Router>
       <Routes>
-        {/* Login Page */}
         <Route path="/" element={<Login />} />
-
-        {/* Dashboard (protected) */}
-        <Route
-          path="/dashboard"
-          element={isLoggedIn ? <Dashboard /> : <Navigate to="/" replace />}
-        />
-
-        {/* Redirect unknown routes back to login */}
+        <Route path="/dashboard" element={isLoggedIn ? <Dashboard /> : <Navigate to="/" replace />}
+          />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Router>
