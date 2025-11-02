@@ -11,9 +11,6 @@ const api = axios.create({
   // You can set other defaults here, like timeout, withCredentials, etc.
 });
 
-// Optional: add request/response interceptors here for auth/refresh handling
-// api.interceptors.request.use(cfg => { /* modify cfg */ return cfg }, err => Promise.reject(err));
-
 export default api;
 
 export function getGeneration(url, token) {

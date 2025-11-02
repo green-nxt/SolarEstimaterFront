@@ -7,7 +7,6 @@ module.exports = function(app) {
       target: 'http://localhost:8080',
       changeOrigin: true,
       onProxyReq: (proxyReq, req, res) => {
-        // Log proxy requests for debugging
         console.log('Proxying:', req.method, req.path, '->', proxyReq.path);
       },
     })

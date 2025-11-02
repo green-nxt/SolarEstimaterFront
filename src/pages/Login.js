@@ -105,8 +105,7 @@ console.log("Login response:", res);
           <button
             type="submit"
             className="login-btn"
-            disabled={!captchaVerified || loading}
-          >
+            disabled={!captchaVerified || loading}>
             {loading ? "Logging in..." : "Login"}
           </button>
 
